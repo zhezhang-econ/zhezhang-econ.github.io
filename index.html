@@ -73,21 +73,24 @@
     <script type="text/javascript" src="static/js/js-yaml.min.js"></script>
 
     <style>
-        #home-subtitle {
-            font-family:
-                "Palatino Linotype",
-                "Palatino",
-                "Book Antiqua",
-                "Georgia",
-                "KaiTi",
-                "楷体",
-                "KaiTi_GB2312",
-                "STKaiti",
-                "Kaiti SC",
-                serif;
+        /* 1. 定义仅用于中文字符及中文标点的楷体 */
+        @font-face {
+            font-family: "KaiTi-CJK";
+            src: local("KaiTi"),
+                 local("楷体"),
+                 local("KaiTi_GB2312"),
+                 local("STKaiti");
+    
+            unicode-range:
+                U+3000-303F,
+                U+3400-4DBF,
+                U+4E00-9FFF,
+                U+F900-FAFF,
+                U+FE30-FE4F,
+                U+FF00-FFEF;
         }
-        
-        /* 1. 英文使用 Palatino，中文优先使用楷体 */
+    
+        /* 2. 统一字体：中文楷体，英文 Palatino */
         .main-body,
         .main-body p,
         .main-body li,
@@ -97,55 +100,8 @@
         .main-body h4,
         .main-body h5,
         .main-body h6,
+        .main-body details p,
         .main-body details h5 {
-            font-family:
-                "Palatino Linotype",
-                "Palatino",
-                "Book Antiqua",
-                "Georgia",
-                "KaiTi",
-                "楷体",
-                "KaiTi_GB2312",
-                "STKaiti",
-                "Kaiti SC",
-                serif;
-        }
-        
-        /* 2. 正文的字号、行距和段落间距 */
-        .main-body p,
-        .main-body li,
-        .main-body details h5 {
-            font-size: 1.05rem;
-            line-height: 1.6;
-            margin-bottom: 0.6rem;
-        }
-        
-        /* 3. 加粗和斜体 */
-        .main-body strong {
-            font-weight: bold !important;
-        }
-        
-        .main-body em {
-            font-style: italic !important;
-        }
-        
-        /* 4. 两端对齐 */
-        .main-body p,
-        .main-body details h5,
-        .main-body details p {
-            text-align: justify;
-            text-justify: inter-word;
-        }
-        
-        @font-face {
-            font-family: "KaiTi-CJK";
-            src: local("KaiTi"), local("楷体"), local("STKaiti");
-            unicode-range: U+3000-303F, U+3400-4DBF,
-                           U+4E00-9FFF, U+F900-FAFF,
-                           U+FF00-FFEF;
-        }
-        
-        .main-body {
             font-family:
                 "KaiTi-CJK",
                 "Palatino Linotype",
@@ -153,6 +109,43 @@
                 "Book Antiqua",
                 "Georgia",
                 serif;
+        }
+    
+        /* 3. 姓名标题：强制覆盖 main.css 中的 Kanit 设置 */
+        #home-subtitle {
+            font-family:
+                "KaiTi-CJK",
+                "Palatino Linotype",
+                "Palatino",
+                "Book Antiqua",
+                "Georgia",
+                serif !important;
+        }
+    
+        /* 4. 正文字号、行距和段落间距 */
+        .main-body p,
+        .main-body li,
+        .main-body details h5 {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 0.6rem;
+        }
+    
+        /* 5. 加粗和斜体 */
+        .main-body strong {
+            font-weight: bold !important;
+        }
+    
+        .main-body em {
+            font-style: italic !important;
+        }
+    
+        /* 6. 取消两端对齐，避免字符间距被拉伸 */
+        .main-body p,
+        .main-body li,
+        .main-body details h5 {
+            text-align: left;
+            text-justify: auto;
         } 
     </style>
 
