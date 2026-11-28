@@ -140,13 +140,22 @@
             font-style: italic !important;
         }
     
-        /* 6. 取消两端对齐，避免字符间距被拉伸 */
+        /* 6. 保留两端对齐，优化中英文混排 */
         .main-body p,
         .main-body li,
         .main-body details h5 {
-            text-align: left;
+            text-align: justify;
             text-justify: auto;
-        } 
+            text-align-last: left;
+        
+            letter-spacing: normal;
+            word-spacing: normal;
+        
+            line-break: strict;
+        
+            /* 支持该属性的浏览器自动优化中文标点间距 */
+            text-spacing-trim: normal;
+        }
     </style>
 
     
